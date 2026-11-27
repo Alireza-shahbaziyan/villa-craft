@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VillaCraft — استودیوی طراحی سه‌بعدی ویلا و محوطه
 
-## Getting Started
+VillaCraft یک اپلیکیشن وب کاملاً تعاملی برای طراحی ویلا، محوطه و باغ ایرانی با **مقیاس واقعی متر** است.
+صحنه سه‌بعدی، موتور اصلی برنامه است؛ تمام ابزارها واقعی هستند و هیچ دکمه‌ی صوری وجود ندارد.
 
-First, run the development server:
+## اجرا
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # توسعه
+npm run build    # بیلد نهایی
+npm run start    # اجرای نسخه تولید
+npm run lint     # بررسی ESLint
+npx tsx scripts/store-smoke.mts  # تست جریان‌های ویرایشگر (ذخیره/بازگردانی/Undo و…)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## قابلیت‌ها
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **زمین با مقیاس واقعی**: ایجاد زمین مستطیلی یا چندضلعی سفارشی (مثلاً ۳۰×۵۰ متر = ۱۵۰۰ م²)، شبکه متریک، مرزبندی، برچسب ابعاد و ارتفاع زمین.
+- **کتابخانه عناصر**: بیش از ۶۰ عنصر سه‌بعدی پروسیجرال در ۱۲ دسته (ساختمان، دیوار، درخت، بوته، گل، چمن، آب‌نما، آلاچیق، استخر، مبلمان، مسیر، روشنایی) با جستجو، درگ‌اند‌دراپ و پیش‌نمایش SVG.
+- **ساختمان‌ها**: ویلاهای ۸۰ تا ۳۰۰ متری + ساختمان سفارشی؛ تعداد طبقات، سقف (تخت/شیروانی/گنبدی)، سبک نما (کلاسیک/مدرن/شیشه‌ای/سنتی)، پنجره‌ها و مصالح قابل تنظیم.
+- **دیوارکشی**: ابزار ترسیم نقطه‌به‌نقطه دیوار و حصار، درب ورودی، قالب‌های آماده (بتنی، سنگی، آجری، مینیمال، حصار چوبی/فلزی)، دکمه یک‌کلیکی «دیوار مرزی ملک» و ویرایش نقاط مسیر پس از ساخت.
+- **پوشش گیاهی**: چنار، سرو، بلوط، کاج، زیتون، افرا، نخل، درخت میوه، شمشاد، رز، یاسمن، اسطوخودوس، گل‌های فصلی و ۴ نوع چمن با رندر Instanced و چرخش/مقیاس تصادفی.
+- **باغ ایرانی**: آبراه‌های جدارسنگی با آب جاری و بازتاب، حوض هشت‌ضلعی، فواره، آبشار، حوض بازتاب، استخرها و **مولد یک‌کلیکی «باغ چهارباغ»** (آبراه‌های متقاطع، حوض مرکزی، مسیرهای متقارن، درختان در امتداد مسیرها).
+- **تعامل با اشیاء**: انتخاب کلیکی، کشیدن برای جابجایی، گیزموهای Move/Rotate/Scale، انتخاب چندگانه، گروه‌بندی، کپی، حذف، قفل/پنهان‌سازی، چسبیدن به شبکه، Undo/Redo.
+- **اندازه‌گیری**: مساحت زمین، سطح اشغال‌شده و باقی‌مانده، طول دیوار/آبراه، مختصات و ابعاد اشیاء، فاصله تا مرز زمین و فاصله بین دو شیء — همه بر حسب متر/مترمربع.
+- **دوربین**: چرخشی، نمای بالا، پرسپکتیو و حرکت اول‌شخص (WASD + قفل نشانگر).
+- **پروژه‌ها**: ذخیره/باز کردن/تغییر نام/کپی/حذف در IndexedDB، ذخیره خودکار، خروجی/ورودی JSON (اعتبارسنجی با Zod).
+- **خروجی تصویر**: عکس از زاویه فعلی، پلن از بالا، عکس با وضوح ۲×، حالت پیش‌نمایش تمام‌صفحه.
+- **کیفیت رندر**: سه پیش‌تنظیم (کارایی/متعادل/کیفیت بالا)، سایه‌ها، نور خورشید قابل تنظیم، بازتاب آب و محیط نوری پروسیجرال.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## معماری
 
-## Learn More
+- **Next.js (App Router)** + React + TypeScript (strict) + Tailwind CSS v4
+- **Three.js + React Three Fiber + drei** برای رندر سه‌بعدی (۱ واحد = ۱ متر)
+- **Zustand** برای وضعیت سراسری صحنه و تاریخچه Undo/Redo
+- **Zod + React Hook Form** برای اعتبارسنجی و فرم‌ها
+- **Framer Motion + Lucide** برای رابط کاربری
 
-To learn more about Next.js, take a look at the following resources:
+ساختار پوشه‌ها feature-based است (`features/editor`, `features/viewport`, `features/terrain`, `features/assets`, `features/projects`)؛ منطق رندر سه‌بعدی کاملاً از رابط کاربری جداست و ویوپورت با `next/dynamic` و `ssr: false` فقط در کلاینت بارگذاری می‌شود.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+تمام متن‌های رابط کاربری فارسی و چیدمان پنل‌ها RTL است.
